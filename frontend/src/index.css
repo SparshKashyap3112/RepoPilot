@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    background-color: #050505;
+    color: #FFFFFF;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, .font-heading {
+    font-family: var(--font-heading);
+  }
+}
+
+/* Custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272A;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3F3F46;
+}
+
+/* Smooth transitions */
+* {
+  border-color: rgba(255, 255, 255, 0.07);
+}
+
+/* Scoped highlight.js dark developer syntax tokens for RAG Markdown code blocks */
+.repopilot-markdown .hljs {
+  color: #e4e4e7;
+  background: transparent;
+}
+
+.repopilot-markdown .hljs-comment,
+.repopilot-markdown .hljs-quote {
+  color: #71717a;
+  font-style: italic;
+}
+
+.repopilot-markdown .hljs-keyword,
+.repopilot-markdown .hljs-selector-tag,
+.repopilot-markdown .hljs-literal,
+.repopilot-markdown .hljs-type,
+.repopilot-markdown .hljs-operator {
+  color: #ff9f1c;
+}
+
+.repopilot-markdown .hljs-string,
+.repopilot-markdown .hljs-regexp,
+.repopilot-markdown .hljs-addition,
+.repopilot-markdown .hljs-meta .hljs-string {
+  color: #b7ff55;
+}
+
+.repopilot-markdown .hljs-number,
+.repopilot-markdown .hljs-symbol,
+.repopilot-markdown .hljs-bullet,
+.repopilot-markdown .hljs-attribute {
+  color: #22d3ee;
+}
+
+.repopilot-markdown .hljs-title,
+.repopilot-markdown .hljs-title.function_,
+.repopilot-markdown .hljs-title.class_,
+.repopilot-markdown .hljs-section {
+  color: #c084fc;
+}
+
+.repopilot-markdown .hljs-variable,
+.repopilot-markdown .hljs-template-variable,
+.repopilot-markdown .hljs-params {
+  color: #f4f4f5;
+}
+
+.repopilot-markdown .hljs-built_in,
+.repopilot-markdown .hljs-name,
+.repopilot-markdown .hljs-tag {
+  color: #60a5fa;
+}
+
+.repopilot-markdown .hljs-deletion {
+  color: #ff5c5c;
+  background: rgba(255, 92, 92, 0.12);
+}
+
+.repopilot-markdown .hljs-addition {
+  background: rgba(183, 255, 85, 0.12);
+}
+
+.repopilot-markdown .hljs-emphasis {
+  font-style: italic;
+}
+
+.repopilot-markdown .hljs-strong {
+  font-weight: 700;
+}
+
+/* Login Constellation & Perspective Grid Animations */
+@keyframes constellationPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes edgeFlow {
+  0% {
+    stroke-dashoffset: 24;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-constellation-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: constellationPulse 3.4s ease-in-out infinite;
+}
+
+.animate-edge-flow {
+  stroke-dasharray: 4 6;
+  animation: edgeFlow 3s linear infinite;
+}

@@ -1,0 +1,41 @@
+{
+    "report_type": "RepoPilot Fix Validation Report",
+    "generated_at": "2026-11-08T21:57:12.748776+05:30",
+    "summary": {
+        "validation_passed": true,
+        "regression_detected": false,
+        "tests_passed": true,
+        "tests_executed": true,
+        "message": "Validation completed.",
+        "regression_scope": "No regression detected by the available checks."
+    },
+    "patch_details": {
+        "success": true,
+        "original_file": "C:\\Users\\bjsks\\OneDrive\\Desktop\\coding\\AI\\RAG Project\\RepoPilot\\ai-service\\debugger\\test_cases\\sample_bug.py",
+        "temporary_file": "C:\\Users\\bjsks\\AppData\\Local\\Temp\\repopilot_fix_6n573czd\\ai-service\\debugger\\test_cases\\sample_bug.py",
+        "original_unchanged": true,
+        "diff": "--- ai-service\\debugger\\test_cases\\sample_bug.py\n+++ ai-service\\debugger\\test_cases\\sample_bug.py (temporary fix)\n@@ -6,7 +6,7 @@\n             2: \"Alex\"\n         }\n \n-        return users[user_id]\n+        return users.get(user_id)\n \n \n service = UserService()\n"
+    },
+    "test_details": {
+        "executed": true,
+        "passed": true,
+        "return_code": 0,
+        "timed_out": false,
+        "stdout": "None\n",
+        "stderr": "",
+        "message": "Tests passed successfully."
+    },
+    "validation_checks": {
+        "patch_applied": true,
+        "original_unchanged": true,
+        "patched_file_exists": true,
+        "patched_file_hash_valid": true,
+        "tests_executed": true,
+        "tests_passed": true,
+        "tests_timed_out": true,
+        "successful_exit_code": true,
+        "expected_output_matched": true,
+        "diff_available": true
+    },
+    "failed_checks": []
+}

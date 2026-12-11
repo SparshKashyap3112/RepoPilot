@@ -1,0 +1,24 @@
+{
+  "name": "repopilot-root",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RepoPilot – AI-powered software engineering intelligence platform",
+  "scripts": {
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:backend": "npm --prefix backend run build",
+    "build:frontend": "npm --prefix frontend run build",
+    "build": "npm run build:backend && npm run build:frontend",
+    "typecheck:backend": "npm --prefix backend run typecheck",
+    "typecheck:frontend": "npm --prefix frontend run build"
+  },
+  "keywords": [
+    "repopilot",
+    "software-intelligence",
+    "rag",
+    "developer-tools"
+  ],
+  "author": "RepoPilot Team",
+  "license": "MIT"
+}
+
