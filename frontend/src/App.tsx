@@ -1,5 +1,4 @@
-import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+﻿import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { RepositoryProvider } from './context/RepositoryContext';
 import { DashboardLayout } from './layouts/DashboardLayout';
 import { DashboardPage } from './pages/DashboardPage';
@@ -20,8 +19,9 @@ export const App: React.FC = () => {
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
+
           <Route path="/" element={<DashboardLayout />}>
-            <Route index element={<DashboardPage />} />
+            <Route index element={<Navigate to="/login" replace />} />
             <Route path="overview" element={<DashboardPage />} />
             <Route path="repositories" element={<RepositoriesPage />} />
             <Route path="intel" element={<IntelPage />} />
