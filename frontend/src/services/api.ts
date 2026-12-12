@@ -1,5 +1,8 @@
+const configuredApiUrl = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+
+// In production single-origin deployments (e.g. Render), default to '' (same origin) unless VITE_API_URL is set.
 export const API_BASE_URL =
-  import.meta.env.VITE_API_URL || 'http://localhost:5000';
+  configuredApiUrl || (import.meta.env.DEV ? 'http://localhost:5000' : '');
 
 export class ApiError extends Error {
   statusCode: number;

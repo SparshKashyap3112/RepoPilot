@@ -172,3 +172,20 @@ npm --prefix backend run build
 - **Human Approval Gate:** Code modifications are never applied automatically; explicit user approval is required before patch execution.
 - **Sandboxed Test Runner:** Only allowlisted test executables (`pytest`, `python`, `npm`, `node`) are permitted with `shell=False` to prevent command injection.
 - **Atomic Backups & Rollback:** Every patch application creates an MD5-verified backup file allowing instant rollback.
+
+---
+
+## ☁️ Deploying to Render
+
+RepoPilot ships with a unified production `Dockerfile`, `start-render.sh`, and `render.yaml` Blueprint that bundles the Express API gateway, built React SPA, and internal Python FastAPI AI engine in one container so repository storage and ChromaDB vector indices share disk access safely.
+
+### 1. Blueprint Deployment (Recommended)
+1. Push the repository to GitHub.
+2. In the Render Dashboard, choose **New + → Blueprint** and connect the repository (Render automatically reads [`render.yaml`](render.yaml)).
+3. Configure the prompted secret environment variables:
+   - `GROQ_API_KEY` *(required for AI chat, review, agents, and analytics)*
+   - `GITHUB_TOKEN` *(optional, avoids GitHub API rate limits when importing repositories)*
+   - `HUGGINGFACE_ACCESS_TOKEN` *(optional)*
+4. Deploy. Render runs `GET /api/health` on port `5000` (or `$PORT`) and serves the full application at your `.onrender.com` URL.
+
+> **Note:** On Render Free plans without persistent disks (`disk:` requires a paid plan), remove or comment out the `disk` block and switch `STORAGE_PATH`, `AI_DATA_PATH`, and `HF_HOME` to `/app/backend/storage`, `/app/ai-service/data`, and `/app/ai-service/data/.hf_cache` for ephemeral testing. Because SentenceTransformer embeddings + ChromaDB require ~1.5–2 GB RAM, a **Standard (2 GB RAM)** Render instance or higher is recommended.

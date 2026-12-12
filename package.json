@@ -6,6 +6,8 @@
   "scripts": {
     "dev:backend": "npm --prefix backend run dev",
     "dev:frontend": "npm --prefix frontend run dev",
+    "dev:ai": "uvicorn api:app --app-dir ai-service --host 127.0.0.1 --port 8000 --reload",
+    "start": "npm --prefix backend run start",
     "build:backend": "npm --prefix backend run build",
     "build:frontend": "npm --prefix frontend run build",
     "build": "npm run build:backend && npm run build:frontend",

@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: repopilot
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: standard
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CORS_ORIGIN
+        value: "*"
+      - key: AI_SERVICE_URL
+        value: http://127.0.0.1:8000
+      - key: STORAGE_PATH
+        value: /app/persistent_data/storage
+      - key: AI_DATA_PATH
+        value: /app/persistent_data/ai_data
+      - key: HF_HOME
+        value: /app/persistent_data/.hf_cache
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: HUGGINGFACE_ACCESS_TOKEN
+        sync: false
+    disk:
+      name: repopilot-data
+      mountPath: /app/persistent_data
+      sizeGB: 10

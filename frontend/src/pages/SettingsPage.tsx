@@ -37,7 +37,7 @@ export const SettingsPage: React.FC = () => {
             </p>
             <div className="pt-1">
               <span className="font-mono text-xs px-3 py-1 rounded-full bg-[#131315] border border-white/5 text-[#B7FF55]">
-                {API_BASE_URL}
+                {API_BASE_URL || (typeof window !== 'undefined' ? `${window.location.origin} (Same-Origin)` : 'Same-Origin')}
               </span>
             </div>
           </div>

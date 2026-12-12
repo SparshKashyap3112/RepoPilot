@@ -83,13 +83,20 @@ def resolve_repository_source(repository_id: str) -> Path:
     )
 
 
+def _get_ai_data_base_dir() -> Path:
+    custom_ai_data = os.getenv("AI_DATA_PATH")
+    if custom_ai_data:
+        return Path(custom_ai_data)
+    return Path(__file__).parent / "data"
+
+
 def get_repository_data_dir(repository_id: str) -> Path:
     """
     Returns the repository's dedicated ChromaDB vector store directory.
-    Format: ai-service/data/repositories/<repositoryId>/
+    Format: <AI_DATA_PATH or ai-service/data>/repositories/<repositoryId>/
     """
     cleaned_id = _validate_safe_repo_id(repository_id)
-    data_dir = Path(__file__).parent / "data" / "repositories" / cleaned_id
+    data_dir = _get_ai_data_base_dir() / "repositories" / cleaned_id
     data_dir.mkdir(parents=True, exist_ok=True)
     return data_dir.resolve()
 
@@ -107,7 +114,7 @@ def _save_index_state(repository_id: str, state: dict) -> None:
 def _load_index_state(repository_id: str) -> dict | None:
     try:
         cleaned_id = _validate_safe_repo_id(repository_id)
-        state_file = Path(__file__).parent / "data" / "repositories" / cleaned_id / ".index_state.json"
+        state_file = _get_ai_data_base_dir() / "repositories" / cleaned_id / ".index_state.json"
         if state_file.exists():
             return json.loads(state_file.read_text(encoding="utf-8"))
     except Exception:
@@ -120,7 +127,7 @@ def check_is_indexed(repository_id: str) -> tuple[bool, int]:
     Checks if ChromaDB contains stored vectors for the specified repository.
     """
     cleaned_id = _validate_safe_repo_id(repository_id)
-    data_dir = Path(__file__).parent / "data" / "repositories" / cleaned_id
+    data_dir = _get_ai_data_base_dir() / "repositories" / cleaned_id
     if not data_dir.exists():
         return False, 0
 
@@ -192,7 +199,7 @@ def get_index_status(repository_id: str):
         file_count = (cached or {}).get("file_count", 0)
         if not file_count:
             try:
-                data_dir = Path(__file__).parent / "data" / "repositories" / cleaned_id
+                data_dir = _get_ai_data_base_dir() / "repositories" / cleaned_id
                 store = CodeVectorStore(
                     persist_directory=str(data_dir),
                     collection_name=f"repo_{cleaned_id}"
@@ -411,7 +418,7 @@ def delete_repository_index(repository_id: str):
         if cleaned_id in agent_services:
             del agent_services[cleaned_id]
 
-    data_dir = Path(__file__).parent / "data" / "repositories" / cleaned_id
+    data_dir = _get_ai_data_base_dir() / "repositories" / cleaned_id
     if data_dir.exists():
         try:
             # Wipe ChromaDB collection records

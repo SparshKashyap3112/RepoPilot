@@ -74,3 +74,8 @@ Thumbs.db
 !.vscode/settings.json
 !.vscode/extensions.json
 
+
+# Include AI service storage source code
+!ai-service/storage/
+ai-service/storage/*
+!ai-service/storage/*.py
